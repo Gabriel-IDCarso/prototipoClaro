@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claro Video - Rediseño</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div id="app">
+        
+        <!-- Profile Selection Screen -->
+        <section id="profile-screen" class="view active">
+            <div class="profile-container">
+                <div class="logo-wrapper">
+                    <img src="Logo_de_Claro_Video.svg.png" alt="Claro Video Logo" class="main-logo anim-fade-in">
+                </div>
+                <h1 class="anim-slide-up">¿Quién está viendo ahora?</h1>
+                <div class="profiles-grid" id="profiles-grid">
+                    <!-- Perfiles generados dinámicamente -->
+                </div>
+                <button class="btn btn-outline anim-fade-in mt-2" id="btn-manage-profiles">Administrar perfiles</button>
+            </div>
+        </section>
+
+        <!-- Main SPA Interface (Navbar is shared) -->
+        <section id="main-interface" class="view hidden">
+            <!-- Navbar -->
+            <nav id="navbar" class="navbar">
+                <div class="nav-left">
+                    <img src="Logo_de_Claro_Video.svg.png" alt="Claro Video Logo" class="nav-logo" id="nav-logo-btn">
+                    <ul class="nav-links">
+                        <li><a href="#" data-target="home-view" class="active">Inicio</a></li>
+                        <li><a href="#" data-target="category-view" data-category="series">Series</a></li>
+                        <li><a href="#" data-target="category-view" data-category="peliculas">Películas</a></li>
+                        <li><a href="#" data-target="category-view" data-category="deportes">Deportes</a></li>
+                        <li><a href="#dynamic-category-recomendamos">Te Recomendamos</a></li>
+                        <li><a href="#mi-lista-section">Mi Lista</a></li>
+                    </ul>
+                </div>
+                <div class="nav-right">
+                    <div class="search-box">
+                        <i class="fa fa-search search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Títulos, personas, géneros">
+                        <div id="search-results" class="search-results hidden">
+                            <!-- Search results will appear here -->
+                        </div>
+                    </div>
+                    <div class="nav-icon"><i class="fa fa-bell"></i></div>
+                    <div class="nav-profile">
+                        <img src="" alt="Profile" id="nav-active-avatar">
+                        <i class="fa fa-caret-down"></i>
+                        <div class="dropdown-menu">
+                            <ul>
+                                <li><a href="#" id="switch-profile-btn">Cambiar de perfil</a></li>
+                                <li><a href="#" class="settings-link" data-page="account">Cuenta y configuración</a></li>
+                                <li><a href="#" class="settings-link" data-page="plans">Planes y pago</a></li>
+                                <li><a href="#" class="settings-link" data-page="help">Centro de ayuda</a></li>
+                                <li><a href="#" id="logout-btn">Cerrar sesión</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- ================= VIEW: HOME ================= -->
+            <div id="home-view" class="spa-view active">
+                <!-- Hero Banner -->
+                <div class="hero-banner" id="hero-banner">
+                    <div class="hero-vignette"></div>
+                    <div class="hero-content">
+                        <h2 class="hero-title">Contenido Destacado</h2>
+                        <div class="hero-meta">
+                            <span class="match-score">98% de coincidencia</span>
+                            <span class="year">2026</span>
+                            <span class="age-rating">18+</span>
+                            <span class="seasons">3 Temporadas</span>
+                            <span class="features hidden-mobile">HD • Dolby Vision</span>
+                        </div>
+                        <p class="hero-description">
+                            Una descripción apasionante de la serie o película destacada. Sumérgete en esta increíble historia llena de acción, drama y giros inesperados.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" id="hero-play-btn">
+                                <i class="fa fa-play"></i> Reproducir
+                            </button>
+                            <button class="btn btn-secondary btn-icon" id="hero-add-list-btn" title="Agregar a Mi Lista">
+                                <i class="fa fa-plus"></i> <span class="hidden-mobile btn-text">Mi Lista</span>
+                            </button>
+                            <button class="btn btn-secondary btn-icon" id="hero-info-btn">
+                                <i class="fa fa-info-circle"></i> <span class="hidden-mobile">Más Información</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Rows Container -->
+                <div class="content-container">
+                    <!-- Reels Section (Moved down slightly via CSS later) -->
+                    <div class="content-row reels-row" id="reels-section">
+                        <h3 class="row-title">Reels <i class="fa-solid fa-bolt" style="color:var(--clr-claro-red)"></i></h3>
+                        <div class="carousel-container">
+                            <button class="slider-btn left"><i class="fa fa-chevron-left"></i></button>
+                            <div class="slider reels-slider" id="reels-slider">
+                                <!-- Reels items added dynamically -->
+                            </div>
+                            <button class="slider-btn right"><i class="fa fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Premium Channels Row -->
+                    <div class="content-row channels-row" id="channels-section">
+                        <h3 class="row-title">Canales Premium</h3>
+                        <div class="carousel-container">
+                            <button class="slider-btn left"><i class="fa fa-chevron-left"></i></button>
+                            <div class="slider channels-slider" id="channels-slider">
+                                <!-- Channels items added dynamically -->
+                            </div>
+                            <button class="slider-btn right"><i class="fa fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Mi Lista Row (Initially Hidden until items added) -->
+                    <div class="content-row" id="mi-lista-section" style="display: none; scroll-margin-top: 100px;">
+                        <h3 class="row-title">Mi Lista</h3>
+                        <div class="carousel-container">
+                            <button class="slider-btn left"><i class="fa fa-chevron-left"></i></button>
+                            <div class="slider" id="my-list-slider">
+                                <!-- Items added dynamically -->
+                            </div>
+                            <button class="slider-btn right"><i class="fa fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- dynamic rows injected here via js -->
+                    <div id="dynamic-rows-container"></div>
+                </div>
+                
+                <!-- Footer -->
+                <footer class="site-footer">
+                    <div class="footer-social">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <ul class="footer-links">
+                        <li>Audio y subtítulos</li>
+                        <li>Centro de ayuda</li>
+                        <li>Prensa</li>
+                        <li>Privacidad</li>
+                        <li>Términos de uso</li>
+                        <li>Contáctanos</li>
+                    </ul>
+                    <p class="footer-copy">© 2026 Claro Video Redesign Prototype</p>
+                </footer>
+            </div> <!-- End Home View -->
+
+            <!-- ================= VIEW: CATEGORIES ================= -->
+            <div id="category-view" class="spa-view hidden">
+                <div class="category-header">
+                    <h1 id="category-page-title">Categoría</h1>
+                    <div class="category-filters">
+                        <select id="genre-filter">
+                            <option value="all">Todos los géneros</option>
+                            <option value="action">Acción</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedia</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Dynamic specialized sub-rows injected here -->
+                <div id="category-rows-container" class="content-container" style="margin-top: 0; padding-top: 20px;"></div>
+                
+                <footer class="site-footer">
+                    <p class="footer-copy">© 2026 Claro Video Redesign Prototype</p>
+                </footer>
+            </div>
+
+            <!-- ================= VIEW: SETTINGS ================= -->
+            <div id="settings-view" class="spa-view hidden">
+                <div class="settings-container">
+                    <div class="settings-sidebar">
+                        <ul>
+                            <li class="active" data-tab="account">Cuenta y Configuración</li>
+                            <li data-tab="plans">Planes y Pago</li>
+                            <li data-tab="help">Centro de Ayuda</li>
+                        </ul>
+                    </div>
+                    <div class="settings-content" id="settings-content-area">
+                        <!-- Settings Content Injected Here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: CHANNELS ================= -->
+            <div id="channel-view" class="spa-view hidden">
+                <div class="category-header">
+                    <h1 id="channel-page-title">Canal</h1>
+                    <button class="btn btn-primary" id="btn-subscribe-channel">Suscribirse</button>
+                </div>
+                <!-- Dynamic specialized sub-rows for channels injected here -->
+                <div id="channel-rows-container" class="content-container" style="margin-top: 0; padding-top: 20px;"></div>
+                
+                <footer class="site-footer">
+                    <p class="footer-copy">© 2026 Claro Video Redesign Prototype</p>
+                </footer>
+            </div>
+
+        </section> <!-- End Main Interface -->
+
+        <!-- Detail Modal Overlay -->
+        <div id="detail-modal" class="modal-overlay hidden">
+            <!-- Same structure as before -->
+            <div class="modal-content">
+                <button class="close-modal"><i class="fa fa-times"></i></button>
+                <div class="modal-hero">
+                    <div class="modal-vignette"></div>
+                    <div class="modal-hero-buttons">
+                        <button class="btn btn-primary btn-play-modal"><i class="fa fa-play"></i> Reproducir</button>
+                        <button class="btn-circle modal-add-list" title="Agregar/Quitar de Mi Lista"><i class="fa fa-plus"></i></button>
+                        <button class="btn-circle modal-like"><i class="fa fa-thumbs-up"></i></button>
+                    </div>
+                </div>
+                <div class="modal-details">
+                    <div class="modal-left">
+                        <h2 id="modal-title">Título</h2>
+                        <div class="modal-meta">
+                            <span class="match-score">95% coincidencia</span>
+                            <span class="year" id="modal-year">2026</span>
+                            <span class="age-rating">16+</span>
+                        </div>
+                        <p id="modal-description" class="modal-description">Descripción detallada del contenido...</p>
+                    </div>
+                    <div class="modal-right">
+                        <p><strong>Géneros:</strong> <span id="modal-genres">Acción, Drama</span></p>
+                        <p><strong>Director:</strong> <span id="modal-director">Director Name</span></p>
+                    </div>
+                </div>
+                <div class="modal-actors-section">
+                    <h3>Elenco</h3>
+                    <div class="actors-list" id="modal-actors-list">
+                        <!-- Actors injected dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW: Fullscreen Independent Video Player Overlay -->
+        <div id="player-screen" class="view hidden">
+            <div class="player-container">
+                <video id="main-video-player">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    Tu navegador no soporta video HTML5.
+                </video>
+                
+                <!-- Custom Player UI Overlay -->
+                <div class="player-ui">
+                    <!-- Top Bar -->
+                    <div class="player-top-bar">
+                        <button class="btn-back-player" id="close-player-btn"><i class="fa fa-arrow-left"></i></button>
+                        <div class="player-title-info">
+                            <h3 id="player-title">Cargando...</h3>
+                            <span id="player-rating">18+</span>
+                        </div>
+                        <button class="btn-circle player-report-btn" title="Reportar Problema"><i class="fa fa-flag"></i></button>
+                    </div>
+                    
+                    <!-- Center Overlay Area (Play/Pause Big Icon or Actors Info) -->
+                    <div class="player-center-area" id="player-center-area">
+                        <div class="player-big-play-pause hidden">
+                            <i class="fa fa-pause"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Controls -->
+                    <div class="player-bottom-bar">
+                        <!-- Progress Bar Container -->
+                        <div class="progress-container">
+                            <span class="time-current">00:00</span>
+                            <div class="progress-bar-bg" id="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                                <div class="progress-bar-thumb"></div>
+                            </div>
+                            <span class="time-total">10:00</span>
+                        </div>
+                        
+                        <!-- Control Buttons -->
+                        <div class="controls-row">
+                            <div class="controls-left">
+                                <button class="player-btn" id="player-play-btn"><i class="fa fa-pause"></i></button>
+                                <button class="player-btn" id="player-rewind-btn"><i class="fa fa-backward-10"></i></button>
+                                <button class="player-btn" id="player-forward-btn"><i class="fa fa-forward-10"></i></button>
+                                <div class="volume-container">
+                                    <button class="player-btn" id="player-volume-btn"><i class="fa fa-volume-up"></i></button>
+                                    <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.1" value="1">
+                                </div>
+                            </div>
+                            <div class="controls-right">
+                                <button class="player-btn" title="Actores en Escena"><i class="fa fa-users"></i></button>
+                                <button class="player-btn" id="player-subs-btn" title="Audio y Subtítulos"><i class="fa fa-comment-dots"></i></button>
+                                <button class="player-btn" id="player-fullscreen-btn" title="Pantalla Completa"><i class="fa fa-expand"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Subtitles Popup Menu -->
+                        <div class="settings-popup hidden" id="subs-menu">
+                            <div class="settings-col">
+                                <h4>Audio</h4>
+                                <ul>
+                                    <li class="active">Español (Latino)</li>
+                                    <li>Inglés (Original)</li>
+                                    <li>Portugués</li>
+                                </ul>
+                            </div>
+                            <div class="settings-col">
+                                <h4>Subtítulos</h4>
+                                <ul>
+                                    <li>Desactivados</li>
+                                    <li>Español (CC)</li>
+                                    <li class="active">Inglés</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reels Vertical Player Modal -->
+        <div id="reels-modal" class="modal-overlay hidden">
+            <!-- (Unchanged) -->
+            <div class="reels-modal-content">
+                <button class="close-reels"><i class="fa fa-times"></i></button>
+                <div class="reels-player-wrapper">
+                    <video id="reels-video-player" loop crossorigin="anonymous" playsinline>
+                        <!-- Source injected by JS -->
+                    </video>
+                    <!-- Overlay UI for Reels -->
+                    <div class="reels-ui-overlay">
+                        <div class="reels-info">
+                            <h4 id="reels-title">Reel Title</h4>
+                            <p id="reels-desc">Short description of this reel.</p>
+                        </div>
+                        <div class="reels-actions">
+                            <button class="reels-action-btn"><i class="fa fa-heart"></i></button>
+                            <button class="reels-action-btn"><i class="fa fa-comment"></i></button>
+                            <button class="reels-action-btn reels-share-btn"><i class="fa fa-share"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
